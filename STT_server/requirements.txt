@@ -1,0 +1,18 @@
+# SingVoice STT — Python dependencies
+# Install with: pip install -r requirements.txt
+
+# Core STT
+openai-whisper>=20231117
+
+# API framework
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9   # for File uploads in FastAPI
+
+# Audio processing
+librosa>=0.10.1
+soundfile>=0.12.1
+numpy>=1.24.0
+
+# ML backend (CPU-only; swap for torch with CUDA if you have a GPU)
+torch>=2.2.0

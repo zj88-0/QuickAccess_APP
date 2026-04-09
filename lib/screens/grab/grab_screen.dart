@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import '../../app_theme.dart';
 import '../../services/data_service.dart';
 import '../../services/url_service.dart';
@@ -42,12 +43,12 @@ class _GrabScreenState extends State<GrabScreen> {
 
   Future<void> _openGrab() async {
     if (_address.isEmpty || _lat == null || _lng == null) {
-      _snack('Please set your home address in your Profile first.');
+      _snack('errorSetProfile'.tr());
       return;
     }
     final ok = await UrlService.openGrabWithCoords(_lat!, _lng!, _address);
     if (!ok && mounted) {
-      _snack('Could not open Grab. Please make sure it is installed.');
+      _snack('errorOpenGrab'.tr());
     }
   }
 
@@ -65,7 +66,7 @@ class _GrabScreenState extends State<GrabScreen> {
     return Scaffold(
       backgroundColor: AppTheme.surface,
       appBar: AppBar(
-        title: const Text('Grab'),
+        title: Text('grab'.tr()),
         backgroundColor: AppTheme.grab,
       ),
       body: _loading
@@ -85,15 +86,15 @@ class _GrabScreenState extends State<GrabScreen> {
                       border: Border.all(
                           color: AppTheme.grab.withOpacity(0.3), width: 1.5),
                     ),
-                    child: const Row(
+                    child: Row(
                       children: [
-                        Icon(Icons.info_outline_rounded,
+                        const Icon(Icons.info_outline_rounded,
                             color: AppTheme.grab, size: 38),
-                        SizedBox(width: 14),
+                        const SizedBox(width: 14),
                         Expanded(
                           child: Text(
-                            'Your home address is set in your Profile.\nTap the button below to open Grab.',
-                            style: TextStyle(fontSize: 18, height: 1.5),
+                            'grabInfo'.tr(),
+                            style: const TextStyle(fontSize: 18, height: 1.5),
                           ),
                         ),
                       ],
@@ -103,9 +104,9 @@ class _GrabScreenState extends State<GrabScreen> {
                   const SizedBox(height: 28),
 
                   // Home address display
-                  const Text(
-                    'Destination',
-                    style: TextStyle(
+                  Text(
+                    'destination'.tr(),
+                    style: const TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
                         color: Colors.black87),
@@ -153,19 +154,23 @@ class _GrabScreenState extends State<GrabScreen> {
                                     ),
                                     const SizedBox(height: 4),
                                     Text(
-                                      'Lat: ${_lat!.toStringAsFixed(5)}, Lng: ${_lng!.toStringAsFixed(5)}',
+                                      '${'lat'.tr()}: ${_lat!.toStringAsFixed(5)}, ${'lng'.tr()}: ${_lng!.toStringAsFixed(5)}',
                                       style: TextStyle(
                                           fontSize: 13,
                                           color: Colors.grey.shade500),
                                     ),
                                   ],
                                 )
-                              : const Text(
-                                  'No home address set yet.\nGo to Profile to add one.',
-                                  style: TextStyle(
-                                      fontSize: 18,
-                                      color: Colors.grey,
-                                      height: 1.5),
+                              : FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: Alignment.centerLeft,
+                                  child: Text(
+                                    'noHomeAddress'.tr(),
+                                    style: const TextStyle(
+                                        fontSize: 18,
+                                        color: Colors.grey,
+                                        height: 1.5),
+                                  ),
                                 ),
                         ),
                       ],
@@ -177,7 +182,7 @@ class _GrabScreenState extends State<GrabScreen> {
                   // Go to Profile button if no address
                   if (!hasAddress)
                     BigActionButton(
-                      label: 'Set Home Address in Profile',
+                      label: 'setHomeAddressBtn'.tr(),
                       icon: Icons.person_rounded,
                       color: AppTheme.primary,
                       onPressed: () async {
@@ -192,9 +197,9 @@ class _GrabScreenState extends State<GrabScreen> {
 
                   const Spacer(),
 
-                  const Text(
-                    'Pickup: Your Current Location\nDrop-off: Your Home Address',
-                    style: TextStyle(
+                  Text(
+                    'grabInstruction'.tr(),
+                    style: const TextStyle(
                         fontSize: 17,
                         color: Colors.black54,
                         height: 1.6),
@@ -205,13 +210,13 @@ class _GrabScreenState extends State<GrabScreen> {
                   // Open Grab button
                   BigActionButton(
                     label: hasAddress
-                        ? 'Open Grab — Go Home'
-                        : 'Set Address First',
+                        ? 'openGrabBtn'.tr()
+                        : 'setAddressFirstBtn'.tr(),
                     icon: Icons.directions_car_rounded,
                     color: hasAddress ? AppTheme.grab : Colors.grey,
                     height: 90,
                     onPressed: hasAddress ? _openGrab : () {
-                      _snack('Please set your home address in Profile first.');
+                      _snack('errorSetProfile'.tr());
                     },
                   ),
                   const SizedBox(height: 8),

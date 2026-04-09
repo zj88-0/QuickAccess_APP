@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import '../../app_theme.dart';
 import '../../services/data_service.dart';
 import '../home_screen.dart';
@@ -78,7 +79,7 @@ class _SignupScreenState extends State<SignupScreen> {
     return Scaffold(
       backgroundColor: AppTheme.surface,
       appBar: AppBar(
-        title: const Text('Create Account'),
+        title: Text('createAccount'.tr()),
         backgroundColor: AppTheme.primary,
       ),
       body: SingleChildScrollView(
@@ -98,15 +99,15 @@ class _SignupScreenState extends State<SignupScreen> {
                   border: Border.all(
                       color: AppTheme.primary.withOpacity(0.2), width: 1.5),
                 ),
-                child: const Row(
+                child: Row(
                   children: [
-                    Icon(Icons.person_add_rounded,
+                    const Icon(Icons.person_add_rounded,
                         color: AppTheme.primary, size: 44),
-                    SizedBox(width: 14),
+                    const SizedBox(width: 14),
                     Expanded(
                       child: Text(
-                        'Fill in your details below\nto create your account.',
-                        style: TextStyle(fontSize: 18, height: 1.5),
+                        'fillDetails'.tr(),
+                        style: const TextStyle(fontSize: 18, height: 1.5),
                       ),
                     ),
                   ],
@@ -119,9 +120,9 @@ class _SignupScreenState extends State<SignupScreen> {
                 controller: _nameCtrl,
                 style: const TextStyle(fontSize: 20),
                 textCapitalization: TextCapitalization.words,
-                decoration: const InputDecoration(
-                  labelText: 'Full Name',
-                  prefixIcon: Icon(Icons.person_rounded, size: 28),
+                decoration: InputDecoration(
+                  labelText: 'fullName'.tr(),
+                  prefixIcon: const Icon(Icons.person_rounded, size: 28),
                 ),
                 validator: (v) {
                   if (v == null || v.trim().isEmpty) return 'Enter your name';
@@ -136,9 +137,9 @@ class _SignupScreenState extends State<SignupScreen> {
                 controller: _emailCtrl,
                 style: const TextStyle(fontSize: 20),
                 keyboardType: TextInputType.emailAddress,
-                decoration: const InputDecoration(
-                  labelText: 'Email Address',
-                  prefixIcon: Icon(Icons.email_rounded, size: 28),
+                decoration: InputDecoration(
+                  labelText: 'emailAddress'.tr(),
+                  prefixIcon: const Icon(Icons.email_rounded, size: 28),
                 ),
                 validator: (v) {
                   if (v == null || v.trim().isEmpty) return 'Enter your email';
@@ -156,7 +157,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 style: const TextStyle(fontSize: 20),
                 obscureText: _obscurePass,
                 decoration: InputDecoration(
-                  labelText: 'Password',
+                  labelText: 'password'.tr(),
                   prefixIcon: const Icon(Icons.lock_rounded, size: 28),
                   suffixIcon: IconButton(
                     icon: Icon(
@@ -183,7 +184,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 style: const TextStyle(fontSize: 20),
                 obscureText: _obscureConfirm,
                 decoration: InputDecoration(
-                  labelText: 'Confirm Password',
+                  labelText: 'confirmPass'.tr(),
                   prefixIcon: const Icon(Icons.lock_outline_rounded, size: 28),
                   suffixIcon: IconButton(
                     icon: Icon(
@@ -225,10 +226,13 @@ class _SignupScreenState extends State<SignupScreen> {
                               color: Colors.white, strokeWidth: 3),
                         )
                       : const Icon(Icons.check_circle_rounded, size: 32),
-                  label: Text(
-                    _loading ? 'Creating Account...' : 'Create Account',
-                    style: const TextStyle(
-                        fontSize: 22, fontWeight: FontWeight.bold),
+                  label: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      _loading ? 'creatingAccount'.tr() : 'createAccount'.tr(),
+                      style: const TextStyle(
+                          fontSize: 22, fontWeight: FontWeight.bold),
+                    ),
                   ),
                   onPressed: _loading ? null : _register,
                 ),
@@ -241,9 +245,9 @@ class _SignupScreenState extends State<SignupScreen> {
                 child: TextButton.icon(
                   onPressed: () => Navigator.pop(context),
                   icon: const Icon(Icons.arrow_back_rounded, size: 24),
-                  label: const Text(
-                    'Back to Sign In',
-                    style: TextStyle(fontSize: 19, fontWeight: FontWeight.w600),
+                  label: Text(
+                    'backToSignIn'.tr(),
+                    style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w600),
                   ),
                 ),
               ),

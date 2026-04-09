@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:open_settings_plus/open_settings_plus.dart';
+import 'package:easy_localization/easy_localization.dart';
 import '../../app_theme.dart';
 import '../../models/app_user.dart';
 import '../../services/data_service.dart';
@@ -145,7 +146,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Scaffold(
       backgroundColor: AppTheme.surface,
       appBar: AppBar(
-        title: const Text('My Profile'),
+        title: Text('myProfile'.tr()),
         backgroundColor: AppTheme.primary,
       ),
       body: _loading
@@ -221,18 +222,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const SizedBox(height: 32),
 
                   // ── Home address section ────────────────────────────────
-                  const Text(
-                    'My Home Address',
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black87,
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      'myHomeAddress'.tr(),
+                      style: const TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black87,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 6),
-                  const Text(
-                    'This address is used by Grab and Google Maps.',
-                    style: TextStyle(fontSize: 17, color: Colors.black54),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      'homeAddressDesc'.tr(),
+                      style: const TextStyle(fontSize: 17, color: Colors.black54),
+                    ),
                   ),
                   const SizedBox(height: 16),
 
@@ -244,7 +251,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     decoration: InputDecoration(
                       hintText: _savedAddress.isNotEmpty
                           ? _savedAddress
-                          : 'e.g. 123 Ang Mo Kio Ave 3, Singapore 560123',
+                          : 'addressHint'.tr(),
                       prefixIcon: const Padding(
                         padding: EdgeInsets.only(bottom: 46),
                         child: Icon(Icons.location_on_rounded,
@@ -277,7 +284,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             color: AppTheme.primary.withOpacity(0.85),
                             borderRadius: BorderRadius.circular(16),
                           ),
-                          child: const Row(
+                          child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               SizedBox(
@@ -287,20 +294,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     color: Colors.white, strokeWidth: 3),
                               ),
                               SizedBox(width: 16),
-                              Text(
-                                'Finding on map...',
-                                style: TextStyle(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white),
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  'findingMap'.tr(),
+                                  style: const TextStyle(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.white),
+                                ),
                               ),
                             ],
                           ),
                         )
                       : BigActionButton(
                           label: _addressSaved
-                              ? '✓ Address Saved & Located'
-                              : 'Save & Locate Address',
+                              ? 'addressSaved'.tr()
+                              : 'saveLocate'.tr(),
                           icon: _addressSaved
                               ? Icons.check_circle_rounded
                               : Icons.my_location_rounded,
@@ -355,23 +365,62 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         icon: const Icon(Icons.delete_outline_rounded,
                             size: 26),
-                        label: const Text('Remove Address',
-                            style: TextStyle(
-                                fontSize: 19, fontWeight: FontWeight.w600)),
+                        label: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text('removeAddress'.tr(),
+                              style: const TextStyle(
+                                  fontSize: 19, fontWeight: FontWeight.w600)),
+                        ),
                         onPressed: _clearAddress,
                       ),
                     ),
                   ],
 
+                  // ── Language Settings section ─────────────────────────
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      'appLanguage'.tr(),
+                      style: const TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black87),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 58,
+                    child: OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppTheme.primary,
+                        side: const BorderSide(color: AppTheme.primary, width: 1.5),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                      ),
+                      icon: const Icon(Icons.language_rounded, size: 26),
+                      label: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          'changeLanguage'.tr(),
+                          style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                      onPressed: _showLanguageDialog,
+                    ),
+                  ),
+
                   const SizedBox(height: 32),
 
                   // ── Default Home Screen section ─────────────────────────
-                  const Text(
-                    'Home Screen Settings',
-                    style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black87),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      'homeScreenSettings'.tr(),
+                      style: const TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black87),
+                    ),
                   ),
                   const SizedBox(height: 12),
 
@@ -405,22 +454,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 color: Color(0xFF4A90D9), size: 28),
                           ),
                           const SizedBox(width: 14),
-                          const Expanded(
+                          Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Easy Helper as Home Screen',
-                                    style: TextStyle(
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.bold,
-                                        color: Colors.white)),
-                                SizedBox(height: 2),
-                                Text(
-                                    'Make Easy Helper open every time you press the Home button.',
-                                    style: TextStyle(
-                                        fontSize: 13,
-                                        color: Colors.white60,
-                                        height: 1.4)),
+                                FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text('easyHelperHome'.tr(),
+                                      style: const TextStyle(
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.white)),
+                                ),
+                                const SizedBox(height: 2),
+                                FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(
+                                      'easyHelperHomeDesc'.tr(),
+                                      style: const TextStyle(
+                                          fontSize: 13,
+                                          color: Colors.white60,
+                                          height: 1.4)),
+                                ),
                               ],
                             ),
                           ),
@@ -445,10 +500,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                             icon: const Icon(Icons.open_in_new_rounded,
                                 size: 26),
-                            label: const Text('Open Default App Settings',
-                                style: TextStyle(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.bold)),
+                            label: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text('openSettings'.tr(),
+                                  style: const TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.bold)),
+                            ),
                             onPressed: _openDefaultAppsSettings,
                           ),
                         ),
@@ -471,8 +529,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                             icon: const Icon(Icons.help_outline_rounded,
                                 size: 22),
-                            label: const Text('How to Enable (Step-by-Step)',
-                                style: TextStyle(fontSize: 16)),
+                            label: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text('howToEnable'.tr(),
+                                  style: const TextStyle(fontSize: 16)),
+                            ),
                             onPressed: _showHomeSetupDialog,
                           ),
                         ),
@@ -492,27 +553,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       border:
                           Border.all(color: Colors.blue.shade100, width: 1.5),
                     ),
-                    child: const Column(
+                    child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(
                           children: [
-                            Icon(Icons.lightbulb_rounded,
+                            const Icon(Icons.lightbulb_rounded,
                                 color: Colors.amber, size: 26),
-                            SizedBox(width: 8),
-                            Text(
-                              'How this works',
-                              style: TextStyle(
-                                  fontSize: 19, fontWeight: FontWeight.bold),
+                            const SizedBox(width: 8),
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                'howItWorks'.tr(),
+                                style: const TextStyle(
+                                    fontSize: 19, fontWeight: FontWeight.bold),
+                              ),
                             ),
                           ],
                         ),
                         SizedBox(height: 10),
                         Text(
-                          '• Grab will use your home address as the drop-off location, with your current location as pickup.\n'
-                          '• Google Maps will open turn-by-turn directions to your home.\n'
-                          '• You only need to set this once — it will be remembered.',
-                          style: TextStyle(fontSize: 17, height: 1.6),
+                          '${'howItWorksDesc1'.tr()}\n'
+                          '${'howItWorksDesc2'.tr()}\n'
+                          '${'howItWorksDesc3'.tr()}',
+                          style: const TextStyle(fontSize: 17, height: 1.6),
                         ),
                       ],
                     ),
@@ -521,6 +585,49 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ],
               ),
             ),
+    );
+  }
+
+  // ── Language Setup dialog ───────────────────────────────────────────────
+  void _showLanguageDialog() {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text('appLanguage'.tr(), style: const TextStyle(fontWeight: FontWeight.bold)),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              title: const Text('English', style: TextStyle(fontSize: 20)),
+              onTap: () {
+                context.setLocale(const Locale('en'));
+                Navigator.pop(ctx);
+              },
+            ),
+            ListTile(
+              title: const Text('中文 (Chinese)', style: TextStyle(fontSize: 20)),
+              onTap: () {
+                context.setLocale(const Locale('zh'));
+                Navigator.pop(ctx);
+              },
+            ),
+            ListTile(
+              title: const Text('Bahasa Melayu', style: TextStyle(fontSize: 20)),
+              onTap: () {
+                context.setLocale(const Locale('ms'));
+                Navigator.pop(ctx);
+              },
+            ),
+            ListTile(
+              title: const Text('தமிழ் (Tamil)', style: TextStyle(fontSize: 20)),
+              onTap: () {
+                context.setLocale(const Locale('ta'));
+                Navigator.pop(ctx);
+              },
+            ),
+          ],
+        ),
+      ),
     );
   }
 

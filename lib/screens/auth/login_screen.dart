@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import '../../app_theme.dart';
 import '../../services/data_service.dart';
 import '../home_screen.dart';
@@ -93,23 +94,26 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ],
                   ),
-                  child: const Column(
+                  child: Column(
                     children: [
-                      Icon(Icons.lock_open_rounded,
+                      const Icon(Icons.lock_open_rounded,
                           color: Colors.amber, size: 52),
-                      SizedBox(height: 10),
-                      Text(
-                        'Welcome Back!',
-                        style: TextStyle(
-                          fontSize: 32,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
+                      const SizedBox(height: 10),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          'welcomeBack'.tr(),
+                          style: const TextStyle(
+                            fontSize: 32,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
                         ),
                       ),
-                      SizedBox(height: 6),
+                      const SizedBox(height: 6),
                       Text(
-                        'Sign in to continue',
-                        style: TextStyle(fontSize: 20, color: Colors.white70),
+                        'signInContinue'.tr(),
+                        style: const TextStyle(fontSize: 20, color: Colors.white70),
                       ),
                     ],
                   ),
@@ -122,9 +126,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: _emailCtrl,
                   style: const TextStyle(fontSize: 20),
                   keyboardType: TextInputType.emailAddress,
-                  decoration: const InputDecoration(
-                    labelText: 'Email Address',
-                    prefixIcon: Icon(Icons.email_rounded, size: 28),
+                  decoration: InputDecoration(
+                    labelText: 'emailAddress'.tr(),
+                    prefixIcon: const Icon(Icons.email_rounded, size: 28),
                   ),
                   validator: (v) {
                     if (v == null || v.trim().isEmpty) return 'Enter your email';
@@ -140,7 +144,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   style: const TextStyle(fontSize: 20),
                   obscureText: _obscure,
                   decoration: InputDecoration(
-                    labelText: 'Password',
+                    labelText: 'password'.tr(),
                     prefixIcon: const Icon(Icons.lock_rounded, size: 28),
                     suffixIcon: IconButton(
                       icon: Icon(
@@ -169,9 +173,9 @@ class _LoginScreenState extends State<LoginScreen> {
                       MaterialPageRoute(
                           builder: (_) => const ForgotPasswordScreen()),
                     ),
-                    child: const Text(
-                      'Forgot Password?',
-                      style: TextStyle(
+                    child: Text(
+                      'forgotPassQ'.tr(),
+                      style: const TextStyle(
                         fontSize: 18,
                         color: AppTheme.primary,
                         fontWeight: FontWeight.w600,
@@ -202,10 +206,13 @@ class _LoginScreenState extends State<LoginScreen> {
                                 color: Colors.white, strokeWidth: 3),
                           )
                         : const Icon(Icons.login_rounded, size: 30),
-                    label: Text(
-                      _loading ? 'Signing In...' : 'Sign In',
-                      style: const TextStyle(
-                          fontSize: 22, fontWeight: FontWeight.bold),
+                    label: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        _loading ? 'signingIn'.tr() : 'signIn'.tr(),
+                        style: const TextStyle(
+                            fontSize: 22, fontWeight: FontWeight.bold),
+                      ),
                     ),
                     onPressed: _loading ? null : _login,
                   ),
@@ -219,7 +226,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     Expanded(child: Divider(color: Colors.grey.shade300)),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 14),
-                      child: Text('New here?',
+                      child: Text('newHere'.tr(),
                           style: TextStyle(
                               fontSize: 17, color: Colors.grey.shade600)),
                     ),
@@ -241,10 +248,13 @@ class _LoginScreenState extends State<LoginScreen> {
                           borderRadius: BorderRadius.circular(16)),
                     ),
                     icon: const Icon(Icons.person_add_rounded, size: 28),
-                    label: const Text(
-                      'Create an Account',
-                      style: TextStyle(
-                          fontSize: 20, fontWeight: FontWeight.bold),
+                    label: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        'createAccount'.tr(),
+                        style: const TextStyle(
+                            fontSize: 20, fontWeight: FontWeight.bold),
+                      ),
                     ),
                     onPressed: () => Navigator.push(
                       context,

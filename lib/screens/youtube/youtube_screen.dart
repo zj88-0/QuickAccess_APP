@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import '../../app_theme.dart';
 import '../../services/url_service.dart';
 
 // YouTube quick-links for elderly users
-const _kYtPages = [
-  _YtPage('Watch Later',    'Your saved videos to watch anytime',     Icons.watch_later_rounded,     'https://www.youtube.com/playlist?list=WL',          Color(0xFFE53935)),
-  _YtPage('Liked Videos',   'Videos you tapped the thumbs-up on',     Icons.thumb_up_rounded,        'https://www.youtube.com/playlist?list=LL',          Color(0xFF1E88E5)),
-  _YtPage('Subscriptions',  'Latest videos from channels you follow',  Icons.subscriptions_rounded,   'https://www.youtube.com/feed/subscriptions',        Color(0xFF8E24AA)),
-  _YtPage('History',        'Videos you have watched before',         Icons.history_rounded,          'https://www.youtube.com/feed/history',              Color(0xFF00897B)),
-  _YtPage('Home',           'Open YouTube home page',                  Icons.home_rounded,            'https://www.youtube.com',                           Color(0xFFFF0000)),
+List<_YtPage> get _kYtPages => [
+  _YtPage('ytWatchLater'.tr(),    'ytWatchLaterSub'.tr(),     Icons.watch_later_rounded,     'https://www.youtube.com/playlist?list=WL',          const Color(0xFFE53935)),
+  _YtPage('ytLiked'.tr(),   'ytLikedSub'.tr(),     Icons.thumb_up_rounded,        'https://www.youtube.com/playlist?list=LL',          const Color(0xFF1E88E5)),
+  _YtPage('ytSubs'.tr(),  'ytSubsSub'.tr(),  Icons.subscriptions_rounded,   'https://www.youtube.com/feed/subscriptions',        const Color(0xFF8E24AA)),
+  _YtPage('ytHistory'.tr(),        'ytHistorySub'.tr(),         Icons.history_rounded,          'https://www.youtube.com/feed/history',              const Color(0xFF00897B)),
+  _YtPage('ytHome'.tr(),           'ytHomeSub'.tr(),                  Icons.home_rounded,            'https://www.youtube.com',                           const Color(0xFFFF0000)),
 ];
 
 class _YtPage {
@@ -39,11 +40,11 @@ class _YoutubeScreenState extends State<YoutubeScreen> {
     if (q.isEmpty) {
       // No query → just open YouTube app
       final ok = await UrlService.openYouTube();
-      if (!ok) _snack('Could not open YouTube. Please make sure it is installed.');
+      if (!ok) _snack('errorYt'.tr());
       return;
     }
     final ok = await UrlService.searchYouTube(q);
-    if (!ok) _snack('Could not open YouTube search.');
+    if (!ok) _snack('errorYtSearch'.tr());
   }
 
   @override
@@ -57,7 +58,7 @@ class _YoutubeScreenState extends State<YoutubeScreen> {
     return Scaffold(
       backgroundColor: AppTheme.surface,
       appBar: AppBar(
-        title: const Text('YouTube'),
+        title: Text('youtube'.tr()),
         backgroundColor: const Color(0xFFFF0000),
       ),
       body: SingleChildScrollView(
@@ -78,14 +79,14 @@ class _YoutubeScreenState extends State<YoutubeScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Row(
+                  Row(
                     children: [
-                      Icon(Icons.search_rounded,
+                      const Icon(Icons.search_rounded,
                           color: Color(0xFFFF0000), size: 28),
-                      SizedBox(width: 10),
+                      const SizedBox(width: 10),
                       Text(
-                        'Search YouTube',
-                        style: TextStyle(
+                        'ytSearch'.tr(),
+                        style: const TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.bold,
                             color: Colors.black87),
@@ -99,7 +100,7 @@ class _YoutubeScreenState extends State<YoutubeScreen> {
                     textInputAction: TextInputAction.search,
                     onSubmitted: (_) => _search(),
                     decoration: InputDecoration(
-                      hintText: 'e.g. Singapore news, cooking, music...',
+                      hintText: 'ytSearchHint'.tr(),
                       hintStyle: const TextStyle(fontSize: 18),
                       suffixIcon: _searchCtrl.text.isNotEmpty
                           ? IconButton(
@@ -127,9 +128,12 @@ class _YoutubeScreenState extends State<YoutubeScreen> {
                       ),
                       icon: const Icon(Icons.play_circle_fill_rounded,
                           size: 32),
-                      label: const Text('Search on YouTube',
-                          style: TextStyle(
-                              fontSize: 20, fontWeight: FontWeight.bold)),
+                      label: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text('ytSearchBtn'.tr(),
+                            style: const TextStyle(
+                                fontSize: 20, fontWeight: FontWeight.bold)),
+                      ),
                       onPressed: _search,
                     ),
                   ),
@@ -140,17 +144,17 @@ class _YoutubeScreenState extends State<YoutubeScreen> {
             const SizedBox(height: 28),
 
             // ── Quick links ───────────────────────────────────────────────
-            const Text(
-              'Quick Pages',
-              style: TextStyle(
+            Text(
+              'ytQuickPages'.tr(),
+              style: const TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
                   color: Colors.black87),
             ),
             const SizedBox(height: 6),
-            const Text(
-              'Tap to jump straight to that page on YouTube',
-              style: TextStyle(fontSize: 16, color: Colors.black54),
+            Text(
+              'ytQuickPagesSub'.tr(),
+              style: const TextStyle(fontSize: 16, color: Colors.black54),
             ),
             const SizedBox(height: 14),
 
@@ -163,8 +167,7 @@ class _YoutubeScreenState extends State<YoutubeScreen> {
                   onTap: () async {
                     final ok = await UrlService.openYouTubePage(page.url);
                     if (!ok && mounted) {
-                      _snack(
-                          'Could not open YouTube. Please make sure it is installed.');
+                      _snack('errorYt'.tr());
                     }
                   },
                 ),

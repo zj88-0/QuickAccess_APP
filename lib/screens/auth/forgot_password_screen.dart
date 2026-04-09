@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import '../../app_theme.dart';
 import '../../services/data_service.dart';
 
@@ -56,7 +57,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     return Scaffold(
       backgroundColor: AppTheme.surface,
       appBar: AppBar(
-        title: const Text('Reset Password'),
+        title: Text('resetPass'.tr()),
         backgroundColor: AppTheme.primary,
       ),
       body: SingleChildScrollView(
@@ -81,24 +82,27 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             border: Border.all(
                 color: AppTheme.success.withOpacity(0.4), width: 2),
           ),
-          child: const Column(
+          child: Column(
             children: [
-              Icon(Icons.check_circle_rounded,
+              const Icon(Icons.check_circle_rounded,
                   color: AppTheme.success, size: 70),
-              SizedBox(height: 16),
-              Text(
-                'Password Reset!',
-                style: TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                  color: AppTheme.success,
+              const SizedBox(height: 16),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  'passResetTitle'.tr(),
+                  style: const TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.success,
+                  ),
                 ),
               ),
-              SizedBox(height: 10),
+              const SizedBox(height: 10),
               Text(
-                'Your password has been updated successfully.\nPlease sign in with your new password.',
+                'passResetDesc'.tr(),
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 19, height: 1.5, color: Colors.black87),
+                style: const TextStyle(fontSize: 19, height: 1.5, color: Colors.black87),
               ),
             ],
           ),
@@ -116,8 +120,11 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               elevation: 4,
             ),
             icon: const Icon(Icons.login_rounded, size: 30),
-            label: const Text('Go to Sign In',
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+            label: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text('goToSignIn'.tr(),
+                  style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+            ),
             onPressed: () =>
                 Navigator.popUntil(context, (route) => route.isFirst),
           ),
@@ -144,15 +151,15 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               border: Border.all(
                   color: AppTheme.primary.withOpacity(0.2), width: 1.5),
             ),
-            child: const Row(
+            child: Row(
               children: [
-                Icon(Icons.lock_reset_rounded,
+                const Icon(Icons.lock_reset_rounded,
                     color: AppTheme.primary, size: 44),
-                SizedBox(width: 14),
+                const SizedBox(width: 14),
                 Expanded(
                   child: Text(
-                    'Enter your email and choose\na new password.',
-                    style: TextStyle(fontSize: 18, height: 1.5),
+                    'enterEmailChoose'.tr(),
+                    style: const TextStyle(fontSize: 18, height: 1.5),
                   ),
                 ),
               ],
@@ -165,9 +172,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             controller: _emailCtrl,
             style: const TextStyle(fontSize: 20),
             keyboardType: TextInputType.emailAddress,
-            decoration: const InputDecoration(
-              labelText: 'Your Email Address',
-              prefixIcon: Icon(Icons.email_rounded, size: 28),
+            decoration: InputDecoration(
+              labelText: 'yourEmail'.tr(),
+              prefixIcon: const Icon(Icons.email_rounded, size: 28),
             ),
             validator: (v) {
               if (v == null || v.trim().isEmpty) return 'Enter your email';
@@ -183,7 +190,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             style: const TextStyle(fontSize: 20),
             obscureText: _obscureNew,
             decoration: InputDecoration(
-              labelText: 'New Password',
+              labelText: 'newPass'.tr(),
               prefixIcon: const Icon(Icons.lock_rounded, size: 28),
               suffixIcon: IconButton(
                 icon: Icon(
@@ -209,7 +216,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             style: const TextStyle(fontSize: 20),
             obscureText: _obscureConfirm,
             decoration: InputDecoration(
-              labelText: 'Confirm New Password',
+              labelText: 'confirmNewPass'.tr(),
               prefixIcon: const Icon(Icons.lock_outline_rounded, size: 28),
               suffixIcon: IconButton(
                 icon: Icon(
@@ -251,10 +258,13 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           color: Colors.white, strokeWidth: 3),
                     )
                   : const Icon(Icons.lock_reset_rounded, size: 32),
-              label: Text(
-                _loading ? 'Resetting...' : 'Reset Password',
-                style:
-                    const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              label: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  _loading ? 'resetting'.tr() : 'resetPass'.tr(),
+                  style:
+                      const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                ),
               ),
               onPressed: _loading ? null : _resetPassword,
             ),
@@ -267,10 +277,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             child: TextButton.icon(
               onPressed: () => Navigator.pop(context),
               icon: const Icon(Icons.arrow_back_rounded, size: 24),
-              label: const Text(
-                'Back to Sign In',
+              label: Text(
+                'backToSignIn'.tr(),
                 style:
-                    TextStyle(fontSize: 19, fontWeight: FontWeight.w600),
+                    const TextStyle(fontSize: 19, fontWeight: FontWeight.w600),
               ),
             ),
           ),

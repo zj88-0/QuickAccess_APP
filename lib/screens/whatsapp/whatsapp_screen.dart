@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import '../../app_theme.dart';
 import '../../models/contact.dart';
 import '../../services/data_service.dart';
@@ -39,7 +40,7 @@ class _WhatsAppScreenState extends State<WhatsAppScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(
-          existing == null ? 'Add Contact' : 'Edit Contact',
+          existing == null ? 'addContact'.tr() : 'editContact'.tr(),
           style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
         ),
         content: Column(
@@ -48,9 +49,9 @@ class _WhatsAppScreenState extends State<WhatsAppScreen> {
             TextField(
               controller: nameCtrl,
               style: const TextStyle(fontSize: 20),
-              decoration: const InputDecoration(
-                labelText: 'Name',
-                prefixIcon: Icon(Icons.person, size: 28),
+              decoration: InputDecoration(
+                labelText: 'nameLbl'.tr(),
+                prefixIcon: const Icon(Icons.person, size: 28),
               ),
             ),
             const SizedBox(height: 16),
@@ -58,10 +59,10 @@ class _WhatsAppScreenState extends State<WhatsAppScreen> {
               controller: phoneCtrl,
               style: const TextStyle(fontSize: 20),
               keyboardType: TextInputType.phone,
-              decoration: const InputDecoration(
-                labelText: 'Phone Number (with country code)',
+              decoration: InputDecoration(
+                labelText: 'phoneNumHint'.tr(),
                 hintText: 'e.g. 6591234567',
-                prefixIcon: Icon(Icons.phone, size: 28),
+                prefixIcon: const Icon(Icons.phone, size: 28),
               ),
             ),
           ],
@@ -70,7 +71,7 @@ class _WhatsAppScreenState extends State<WhatsAppScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel', style: TextStyle(fontSize: 20)),
+            child: Text('cancel'.tr(), style: const TextStyle(fontSize: 20)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -96,7 +97,7 @@ class _WhatsAppScreenState extends State<WhatsAppScreen> {
               _loadContacts();
             },
             child: Text(
-              existing == null ? 'Save' : 'Update',
+              existing == null ? 'saveBtn'.tr() : 'updateBtn'.tr(),
               style: const TextStyle(fontSize: 20),
             ),
           ),
@@ -109,15 +110,15 @@ class _WhatsAppScreenState extends State<WhatsAppScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Delete Contact', style: TextStyle(fontSize: 22)),
+        title: Text('deleteContact'.tr(), style: const TextStyle(fontSize: 22)),
         content: Text(
-          'Remove "${contact.name}" from your list?',
+          'removeContactQ'.tr(namedArgs: {'name': contact.name}),
           style: const TextStyle(fontSize: 19),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel', style: TextStyle(fontSize: 20)),
+            child: Text('cancel'.tr(), style: const TextStyle(fontSize: 20)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -129,7 +130,7 @@ class _WhatsAppScreenState extends State<WhatsAppScreen> {
               if (ctx.mounted) Navigator.pop(ctx);
               _loadContacts();
             },
-            child: const Text('Delete', style: TextStyle(fontSize: 20)),
+            child: Text('deleteBtn'.tr(), style: const TextStyle(fontSize: 20)),
           ),
         ],
       ),
@@ -148,7 +149,7 @@ class _WhatsAppScreenState extends State<WhatsAppScreen> {
     return Scaffold(
       backgroundColor: AppTheme.surface,
       appBar: AppBar(
-        title: const Text('WhatsApp'),
+        title: Text('whatsapp'.tr()),
         backgroundColor: AppTheme.whatsapp,
       ),
       body: _loading
@@ -158,18 +159,18 @@ class _WhatsAppScreenState extends State<WhatsAppScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'My Contacts',
-                    style: TextStyle(
+                  Text(
+                    'myContacts'.tr(),
+                    style: const TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.bold,
                       color: Colors.black87,
                     ),
                   ),
                   const SizedBox(height: 4),
-                  const Text(
-                    'Tap Message, WhatsApp Call (Wi-Fi), or Phone Call',
-                    style: TextStyle(fontSize: 16, color: Colors.black54),
+                  Text(
+                    'waInstruction'.tr(),
+                    style: const TextStyle(fontSize: 16, color: Colors.black54),
                   ),
                   const SizedBox(height: 12),
 
@@ -182,15 +183,15 @@ class _WhatsAppScreenState extends State<WhatsAppScreen> {
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(color: Colors.grey.shade200),
                       ),
-                      child: const Column(
+                      child: Column(
                         children: [
-                          Icon(Icons.person_add_alt,
+                          const Icon(Icons.person_add_alt,
                               size: 50, color: Colors.grey),
-                          SizedBox(height: 10),
+                          const SizedBox(height: 10),
                           Text(
-                            'No contacts yet.\nAdd one below!',
+                            'noContacts'.tr(),
                             textAlign: TextAlign.center,
-                            style: TextStyle(fontSize: 20, color: Colors.grey),
+                            style: const TextStyle(fontSize: 20, color: Colors.grey),
                           ),
                         ],
                       ),
@@ -204,17 +205,17 @@ class _WhatsAppScreenState extends State<WhatsAppScreen> {
                           onMessage: () async {
                             final ok = await UrlService.openWhatsAppChat(
                                 _contacts[i].phoneNumber);
-                            if (!ok) _snack('Could not open WhatsApp');
+                            if (!ok) _snack('errorWa'.tr());
                           },
                           onWhatsAppCall: () async {
                             final ok = await UrlService.whatsappVoiceCall(
                                 _contacts[i].phoneNumber);
-                            if (!ok) _snack('Could not start WhatsApp call');
+                            if (!ok) _snack('errorWaCall'.tr());
                           },
                           onPhoneCall: () async {
                             final ok = await UrlService.callNumber(
                                 _contacts[i].phoneNumber);
-                            if (!ok) _snack('Could not place call');
+                            if (!ok) _snack('errorPhone'.tr());
                           },
                           onEdit: () =>
                               _showAddEditDialog(existing: _contacts[i]),
@@ -225,7 +226,7 @@ class _WhatsAppScreenState extends State<WhatsAppScreen> {
 
                   const SizedBox(height: 16),
                   BigActionButton(
-                    label: 'Add Contact',
+                    label: 'addContact'.tr(),
                     icon: Icons.person_add_rounded,
                     color: AppTheme.whatsapp,
                     onPressed: () => _showAddEditDialog(),
@@ -317,7 +318,7 @@ class _ContactCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: _ActionBtn(
-                    label: 'Message',
+                    label: 'messageBtn'.tr(),
                     icon: Icons.chat_rounded,
                     color: AppTheme.whatsapp,
                     onPressed: onMessage,
@@ -326,7 +327,7 @@ class _ContactCard extends StatelessWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: _ActionBtn(
-                    label: 'WA Call',
+                    label: 'waCallBtn'.tr(),
                     icon: Icons.wifi_calling_3_rounded,
                     color: const Color(0xFF00897B),
                     onPressed: onWhatsAppCall,
@@ -339,7 +340,7 @@ class _ContactCard extends StatelessWidget {
 
             // Row 2 – Phone call (full width)
             _ActionBtn(
-              label: 'Phone Call',
+              label: 'phoneCallBtn'.tr(),
               icon: Icons.call_rounded,
               color: AppTheme.danger,
               onPressed: onPhoneCall,

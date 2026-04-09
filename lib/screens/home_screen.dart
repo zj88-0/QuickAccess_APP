@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import '../app_theme.dart';
 import '../models/app_user.dart';
 import '../services/data_service.dart';
@@ -37,14 +38,14 @@ class _HomeScreenState extends State<HomeScreen> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Sign Out',
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-        content: const Text('Are you sure you want to sign out?',
-            style: TextStyle(fontSize: 20)),
+        title: Text('signOut'.tr(),
+            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+        content: Text('signOutConfirm'.tr(),
+            style: const TextStyle(fontSize: 20)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel', style: TextStyle(fontSize: 20)),
+            child: Text('cancel'.tr(), style: const TextStyle(fontSize: 20)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -52,7 +53,7 @@ class _HomeScreenState extends State<HomeScreen> {
               foregroundColor: Colors.white,
             ),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Sign Out', style: TextStyle(fontSize: 20)),
+            child: Text('signOut'.tr(), style: const TextStyle(fontSize: 20)),
           ),
         ],
       ),
@@ -73,12 +74,12 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       backgroundColor: AppTheme.surface,
       appBar: AppBar(
-        title: Text(_selectedTab == 0 ? 'Easy Helper' : 'My Profile'),
+        title: Text(_selectedTab == 0 ? 'easyHelper'.tr() : 'myProfile'.tr()),
         backgroundColor: AppTheme.primary,
         actions: [
           IconButton(
             icon: const Icon(Icons.logout_rounded, size: 28),
-            tooltip: 'Sign Out',
+            tooltip: 'signOut'.tr(),
             onPressed: _logout,
           ),
         ],
@@ -92,14 +93,14 @@ class _HomeScreenState extends State<HomeScreen> {
         iconSize: 32,
         selectedItemColor: AppTheme.primary,
         unselectedItemColor: Colors.grey,
-        items: const [
+        items: [
           BottomNavigationBarItem(
-            icon: Icon(Icons.home_rounded),
-            label: 'Home',
+            icon: const Icon(Icons.home_rounded),
+            label: 'home'.tr(),
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.person_rounded),
-            label: 'Profile',
+            icon: const Icon(Icons.person_rounded),
+            label: 'profile'.tr(),
           ),
         ],
       ),
@@ -108,7 +109,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildHome() {
     final greeting = _getGreeting();
-    final name = _user?.fullName.split(' ').first ?? 'Friend';
+    final name = _user?.fullName.split(' ').first ?? 'friend'.tr();
 
     return SafeArea(
       child: SingleChildScrollView(
@@ -149,18 +150,24 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   const Icon(Icons.waving_hand, color: Colors.amber, size: 44),
                   const SizedBox(height: 8),
-                  Text(
-                    '$greeting, $name!',
-                    style: const TextStyle(
-                      fontSize: 30,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      '$greeting, $name!',
+                      style: const TextStyle(
+                        fontSize: 30,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 6),
-                  const Text(
-                    'What would you like to do today?',
-                    style: TextStyle(fontSize: 18, color: Colors.white70),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      'whatToDo'.tr(),
+                      style: const TextStyle(fontSize: 18, color: Colors.white70),
+                    ),
                   ),
                 ],
               ),
@@ -170,8 +177,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
             // ── WhatsApp ─────────────────────────────────────────────────
             _HomeButton(
-              label: 'WhatsApp',
-              subtitle: 'Message or call your contacts',
+              label: 'whatsapp'.tr(),
+              subtitle: 'whatsappDesc'.tr(),
               icon: Icons.chat_bubble_rounded,
               color: AppTheme.whatsapp,
               onTap: () => Navigator.push(context,
@@ -181,8 +188,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
             // ── Grab ─────────────────────────────────────────────────────
             _HomeButton(
-              label: 'Grab',
-              subtitle: 'Book a ride home',
+              label: 'grab'.tr(),
+              subtitle: 'grabDesc'.tr(),
               icon: Icons.directions_car_rounded,
               color: AppTheme.grab,
               onTap: () => Navigator.push(context,
@@ -192,8 +199,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
             // ── Google ───────────────────────────────────────────────────
             _HomeButton(
-              label: 'Google',
-              subtitle: 'Maps, Lens & Calendar',
+              label: 'google'.tr(),
+              subtitle: 'googleDesc'.tr(),
               icon: Icons.search_rounded,
               color: AppTheme.google,
               onTap: () => Navigator.push(context,
@@ -203,8 +210,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
             // ── YouTube (NEW) ─────────────────────────────────────────────
             _HomeButton(
-              label: 'YouTube',
-              subtitle: 'Search videos, history & more',
+              label: 'youtube'.tr(),
+              subtitle: 'youtubeDesc'.tr(),
               icon: Icons.play_circle_fill_rounded,
               color: const Color(0xFFFF0000),
               onTap: () => Navigator.push(context,
@@ -213,9 +220,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
             const SizedBox(height: 24),
 
-            Text(
-              'Easy Access for Everyone',
-              style: TextStyle(fontSize: 16, color: Colors.grey.shade500),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                'easyAccess'.tr(),
+                style: TextStyle(fontSize: 16, color: Colors.grey.shade500),
+              ),
             ),
             const SizedBox(height: 8),
           ],
@@ -226,9 +236,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   String _getGreeting() {
     final hour = DateTime.now().hour;
-    if (hour < 12) return 'Good Morning';
-    if (hour < 17) return 'Good Afternoon';
-    return 'Good Evening';
+    if (hour < 12) return 'goodMorning'.tr();
+    if (hour < 17) return 'goodAfternoon'.tr();
+    return 'goodEvening'.tr();
   }
 }
 
@@ -274,19 +284,27 @@ class _LauncherBanner extends StatelessWidget {
                     color: Color(0xFF4A90D9), size: 34),
               ),
               const SizedBox(width: 16),
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('All My Apps',
-                        style: TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white)),
-                    SizedBox(height: 2),
-                    Text('View & open every app on this phone',
-                        style:
-                            TextStyle(fontSize: 15, color: Color(0xFF9DB8D9))),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text('allMyApps'.tr(),
+                          style: const TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white)),
+                    ),
+                    const SizedBox(height: 2),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text('allMyAppsDesc'.tr(),
+                          style:
+                              const TextStyle(fontSize: 15, color: Color(0xFF9DB8D9))),
+                    ),
                   ],
                 ),
               ),
@@ -345,15 +363,23 @@ class _HomeButton extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(label,
-                        style: const TextStyle(
-                            fontSize: 26,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white)),
-                    Text(subtitle,
-                        style: TextStyle(
-                            fontSize: 17,
-                            color: Colors.white.withOpacity(0.85))),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(label,
+                          style: const TextStyle(
+                              fontSize: 26,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white)),
+                    ),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(subtitle,
+                          style: TextStyle(
+                              fontSize: 17,
+                              color: Colors.white.withOpacity(0.85))),
+                    ),
                   ],
                 ),
               ),

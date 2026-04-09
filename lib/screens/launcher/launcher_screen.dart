@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:installed_apps/installed_apps.dart';
 import 'package:installed_apps/app_info.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 // ─── Common-app catalogue ─────────────────────────────────────────────────────
 class _CommonDef {
@@ -113,8 +114,8 @@ class _LauncherScreenState extends State<LauncherScreen> {
     } else if (_pinnedPkgs.length < _kMaxPins) {
       setState(() => _pinnedPkgs.add(pkg));
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('Maximum 12 apps can be pinned', style: TextStyle(fontSize: 16)),
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text('maxPinnedInfo'.tr(), style: const TextStyle(fontSize: 16)),
         backgroundColor: Colors.orange,
       ));
       return;
@@ -128,7 +129,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not open this app', style: TextStyle(fontSize: 16))),
+        SnackBar(content: Text('errorOpenApp'.tr(), style: const TextStyle(fontSize: 16))),
       );
     }
   }
@@ -163,8 +164,11 @@ class _LauncherScreenState extends State<LauncherScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFF0F0F1A),
       appBar: AppBar(
-        title: const Text('All My Apps',
-            style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)),
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text('allMyApps'.tr(),
+              style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)),
+        ),
         backgroundColor: const Color(0xFF1A1A2E),
         iconTheme: const IconThemeData(color: Colors.white),
         elevation: 0,
@@ -178,7 +182,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
             controller: _searchCtrl,
             style: const TextStyle(color: Colors.white, fontSize: 20),
             decoration: InputDecoration(
-              hintText: 'Search apps...',
+              hintText: 'searchAppsHint'.tr(),
               hintStyle:
                   TextStyle(color: Colors.white.withOpacity(0.4), fontSize: 20),
               prefixIcon: const Icon(Icons.search_rounded,
@@ -201,14 +205,14 @@ class _LauncherScreenState extends State<LauncherScreen> {
         // ── Scrollable body ──────────────────────────────────────────────────
         Expanded(
           child: _loading
-              ? const Center(
+              ? Center(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      CircularProgressIndicator(color: Color(0xFF4A90D9)),
-                      SizedBox(height: 16),
-                      Text('Loading your apps...',
-                          style: TextStyle(color: Colors.white70, fontSize: 20)),
+                      const CircularProgressIndicator(color: Color(0xFF4A90D9)),
+                      const SizedBox(height: 16),
+                      Text('loadingApps'.tr(),
+                          style: const TextStyle(color: Colors.white70, fontSize: 20)),
                     ],
                   ))
               : ListView(children: [
@@ -225,9 +229,9 @@ class _LauncherScreenState extends State<LauncherScreen> {
 
                   // ── Common apps ────────────────────────────────────────────
                   if (_commonInstalled.isNotEmpty) ...[
-                    const _SectionLabel(
-                        title: 'Common Apps',
-                        sub: 'Popular apps on your phone',
+                    _SectionLabel(
+                        title: 'commonApps'.tr(),
+                        sub: 'popularAppsDesc'.tr(),
                         icon: Icons.star_rounded),
 
                     // Size slider
@@ -286,9 +290,9 @@ class _LauncherScreenState extends State<LauncherScreen> {
 
                   // ── All apps grid ──────────────────────────────────────────
                   _SectionLabel(
-                    title: 'All Apps',
+                    title: 'allAppsTitle'.tr(),
                     sub:
-                        '${_filteredApps.length} app${_filteredApps.length == 1 ? '' : 's'}  •  Long-press to pin',
+                        '${_filteredApps.length} ${'appsLongPressToPin'.tr()}',
                     icon: Icons.apps_rounded,
                   ),
 
@@ -300,7 +304,7 @@ class _LauncherScreenState extends State<LauncherScreen> {
                             color: Colors.white30, size: 64),
                         const SizedBox(height: 16),
                         Text(
-                            'No apps found for "${_searchCtrl.text}"',
+                            'noAppsFoundFor'.tr(args: [_searchCtrl.text]),
                             textAlign: TextAlign.center,
                             style: const TextStyle(
                                 color: Colors.white54, fontSize: 20)),
@@ -401,8 +405,8 @@ class _PinnedGridSection extends StatelessWidget {
             const Icon(Icons.push_pin_rounded,
                 color: Color(0xFF4A90D9), size: 22),
             const SizedBox(width: 8),
-            const Text('Pinned Apps',
-                style: TextStyle(
+            Text('pinnedApps'.tr(),
+                style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: Colors.white)),
@@ -410,7 +414,7 @@ class _PinnedGridSection extends StatelessWidget {
             TextButton.icon(
               onPressed: onEdit,
               icon: const Icon(Icons.edit_rounded, size: 18),
-              label: const Text('Edit', style: TextStyle(fontSize: 16)),
+              label: Text('edit'.tr(), style: const TextStyle(fontSize: 16)),
               style:
                   TextButton.styleFrom(foregroundColor: const Color(0xFF4A90D9)),
             ),
@@ -419,7 +423,7 @@ class _PinnedGridSection extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(left: 16, bottom: 8),
           child: Text(
-              '${pinnedApps.length}/$_kMaxPins pinned  •  Long-press to remove',
+              'pinnedStatus'.tr(args: [pinnedApps.length.toString(), _kMaxPins.toString()]),
               style: TextStyle(
                   fontSize: 12, color: Colors.white.withOpacity(0.4))),
         ),
@@ -433,7 +437,7 @@ class _PinnedGridSection extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                   child: Text(
-                      'Tap "Edit" to pin your favourite apps here',
+                      'tapEditToPin'.tr(),
                       style: TextStyle(
                           fontSize: 15, color: Colors.white.withOpacity(0.4)))),
             ]),
@@ -588,7 +592,7 @@ class _CommonCard extends StatelessWidget {
                         color: Colors.white),
                   ),
                   const SizedBox(height: 3),
-                  Text('Tap to open',
+                  Text('tapToOpen'.tr(),
                       style: TextStyle(
                           fontSize: 13,
                           color: Colors.white.withOpacity(0.80))),
@@ -730,9 +734,9 @@ class _PinEditorSheetState extends State<_PinEditorSheet> {
     } else if (_selected.length < _kMaxPins) {
       setState(() => _selected.add(pkg));
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('Maximum 12 apps can be pinned',
-            style: TextStyle(fontSize: 16)),
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text('maxPinnedInfo'.tr(),
+            style: const TextStyle(fontSize: 16)),
         backgroundColor: Colors.orange,
       ));
     }
@@ -757,9 +761,9 @@ class _PinEditorSheetState extends State<_PinEditorSheet> {
           child: Row(children: [
             const Icon(Icons.push_pin_rounded, color: Color(0xFF4A90D9)),
             const SizedBox(width: 8),
-            const Expanded(
-                child: Text('Select Pinned Apps',
-                    style: TextStyle(
+            Expanded(
+                child: Text('selectPinnedApps'.tr(),
+                    style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
                         color: Colors.white))),
@@ -782,7 +786,7 @@ class _PinEditorSheetState extends State<_PinEditorSheet> {
                   minimumSize: const Size(70, 40),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10))),
-              child: const Text('Done', style: TextStyle(fontSize: 16)),
+              child: Text('done'.tr(), style: const TextStyle(fontSize: 16)),
             ),
           ]),
         ),
@@ -793,7 +797,7 @@ class _PinEditorSheetState extends State<_PinEditorSheet> {
             controller: _search,
             style: const TextStyle(color: Colors.white, fontSize: 18),
             decoration: InputDecoration(
-              hintText: 'Search...',
+              hintText: 'searchHint'.tr(),
               hintStyle:
                   TextStyle(color: Colors.white.withOpacity(0.4)),
               prefixIcon:

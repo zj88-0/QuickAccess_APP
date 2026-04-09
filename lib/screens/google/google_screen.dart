@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import '../../app_theme.dart';
 import '../../services/url_service.dart';
 import 'google_home_screen.dart';
@@ -17,7 +18,7 @@ class GoogleScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppTheme.surface,
       appBar: AppBar(
-        title: const Text('Google'),
+        title: Text('google'.tr()),
         backgroundColor: AppTheme.google,
       ),
       body: SingleChildScrollView(
@@ -25,25 +26,25 @@ class GoogleScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'What would you like to do?',
-              style: TextStyle(
+            Text(
+              'whatToG'.tr(),
+              style: const TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
                 color: Colors.black87,
               ),
             ),
             const SizedBox(height: 6),
-            const Text(
-              'Tap any button below to open the app',
-              style: TextStyle(fontSize: 18, color: Colors.black54),
+            Text(
+              'tapAnyBtnG'.tr(),
+              style: const TextStyle(fontSize: 18, color: Colors.black54),
             ),
             const SizedBox(height: 24),
 
             // Go Home — Google Maps
             _GoogleFeatureButton(
-              label: 'Maps – Go Home',
-              subtitle: 'Get directions to your saved home address',
+              label: 'mapsGoHome'.tr(),
+              subtitle: 'mapsGoHomeSub'.tr(),
               icon: Icons.home_rounded,
               color: const Color(0xFF0F9D58),
               onTap: () => Navigator.push(
@@ -55,14 +56,14 @@ class GoogleScreen extends StatelessWidget {
 
             // Find a Place — forced Google Maps, no chooser
             _GoogleFeatureButton(
-              label: 'Maps – Find a Place',
-              subtitle: 'Search any location on Google Maps',
+              label: 'mapsFindPlace'.tr(),
+              subtitle: 'mapsFindPlaceSub'.tr(),
               icon: Icons.place_rounded,
               color: const Color(0xFFDB4437),
               onTap: () async {
                 final ok = await UrlService.openGoogleMapsSearch();
                 if (!ok && context.mounted) {
-                  _snack(context, 'Could not open Google Maps.');
+                  _snack(context, 'errorOpenMaps'.tr());
                 }
               },
             ),
@@ -70,15 +71,14 @@ class GoogleScreen extends StatelessWidget {
 
             // Google Lens — fixed
             _GoogleFeatureButton(
-              label: 'Google Lens',
-              subtitle: 'Identify objects, text & more with your camera',
+              label: 'googleLens'.tr(),
+              subtitle: 'googleLensSub'.tr(),
               icon: Icons.camera_alt_rounded,
               color: const Color(0xFF4285F4),
               onTap: () async {
                 final ok = await UrlService.openGoogleLens();
                 if (!ok && context.mounted) {
-                  _snack(context,
-                      'Could not open Google Lens. Make sure the Google app is installed.');
+                  _snack(context, 'errorOpenLens'.tr());
                 }
               },
             ),
@@ -86,15 +86,14 @@ class GoogleScreen extends StatelessWidget {
 
             // Google Calendar — forced, no chooser
             _GoogleFeatureButton(
-              label: 'Google Calendar',
-              subtitle: 'View and manage your schedule',
+              label: 'googleCalendar'.tr(),
+              subtitle: 'googleCalendarSub'.tr(),
               icon: Icons.calendar_month_rounded,
               color: const Color(0xFF0F9D58),
               onTap: () async {
                 final ok = await UrlService.openGoogleCalendar();
                 if (!ok && context.mounted) {
-                  _snack(context,
-                      'Could not open Google Calendar. Make sure it is installed.');
+                  _snack(context, 'errorOpenCalendar'.tr());
                 }
               },
             ),
